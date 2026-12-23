@@ -271,6 +271,23 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
   .f-grid{grid-template-columns:1fr;gap:32px}
   .band .container{flex-direction:column;text-align:center}
 }
+/* ============ PLANS DE MAISON ============ */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.plan{display:block;color:var(--txt);background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.plan:hover{box-shadow:var(--shadow-lg)}
+.plan img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.plan div{padding:18px 22px 22px}
+.plan h3{font-size:20px;font-weight:800;color:var(--deep)}
+.plan p{font-size:14.5px;color:var(--muted)}
+.plans-cta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:44px 0}
+.btn-3{color:var(--deep);border-color:var(--deep)}
+.btn-3:hover{background:var(--deep);color:#fff}
+.metiers{display:flex;align-items:center;justify-content:space-between;gap:30px;background:var(--night);color:#cfe2ef;border-radius:var(--radius);padding:36px 40px}
+.metiers h3{color:#fff;font-size:22px;font-weight:800;margin-bottom:8px}
+.metiers p{max-width:720px;font-size:15px}
+.metiers .btn{flex:none}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.plans{grid-template-columns:1fr}.metiers{flex-direction:column;align-items:flex-start;padding:28px 24px}}
 </style>
 </head>
 <body>
@@ -310,6 +327,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       <a href="#accueil">Accueil</a>
       <a href="#apropos">Qui sommes-nous</a>
       <a href="#services">Nos services</a>
+      <a href="#plans">Plans de maison</a>
       <a href="#domaines">Domaines</a>
       <a href="#methode">Méthode</a>
       <a href="#contact" class="nav-cta">Demander un devis</a>
@@ -524,6 +542,49 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
 </section>
 
 <!-- BAND -->
+<!-- PLANS DE MAISON -->
+<section class="blk" id="plans">
+  <div class="container">
+    <div class="sec-head rv">
+      <div class="sep"></div>
+      <span class="sec-kicker">NOS PLANS DE MAISON</span>
+      <h2>Choisissez un plan, <em>adaptez-le à votre terrain</em></h2>
+      <p>9 modèles, de la villa de plain-pied à l'immeuble. Entrez les dimensions de votre parcelle : le site vous dit lesquels y tiennent.</p>
+    </div>
+    <div class="plans">
+      <a class="plan rv" href="plans/plan-okoume.html">
+        <img src="plans/statique/modeles/okoume/vue-rue.webp" alt="Villa plain-pied Okoumé, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <div><h3>Okoumé</h3><p>Villa plain-pied, 84 m², 2 chambres</p></div>
+      </a>
+      <a class="plan rv" href="plans/plan-ogooue.html">
+        <img src="plans/statique/modeles/ogooue/vue-rue.webp" alt="Villa à étage Ogooué, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <div><h3>Ogooué</h3><p>Villa à étage, 174 m², 3 chambres</p></div>
+      </a>
+      <a class="plan rv" href="plans/plan-ivindo.html">
+        <img src="plans/statique/modeles/ivindo/vue-rue.webp" alt="Villa à étage Ivindo, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <div><h3>Ivindo</h3><p>Villa à étage, 240 m², 5 chambres</p></div>
+      </a>
+      <a class="plan rv" href="plans/plan-kevazingo.html">
+        <img src="plans/statique/modeles/kevazingo/vue-rue.webp" alt="Duplex Kevazingo, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <div><h3>Kevazingo</h3><p>Duplex, 132 m², 3 chambres</p></div>
+      </a>
+      <a class="plan rv" href="plans/plan-mayumba.html">
+        <img src="plans/statique/modeles/mayumba/vue-rue.webp" alt="Maisons jumelées Mayumba, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <div><h3>Mayumba</h3><p>Maisons jumelées, 162 m², 4 chambres</p></div>
+      </a>
+      <a class="plan rv" href="plans/plan-loango.html">
+        <img src="plans/statique/modeles/loango/vue-rue.webp" alt="Immeuble locatif Loango, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <div><h3>Loango</h3><p>Immeuble locatif, 453 m², 12 chambres</p></div>
+      </a>
+    </div>
+    <div class="plans-cta rv"><a href="plans/plans.html" class="btn btn-1">Voir les 9 plans</a><a href="plans/etude.html" class="btn btn-3">Demander une étude sur mesure</a></div>
+    <div class="metiers rv">
+      <div><h3>Une équipe d'ingénierie complète</h3><p>Architecture, implantation, structure, sol, réseaux, économie, image 3D et contrôle : huit métiers sur la même maquette. Un professionnel contrôle et signe chaque dossier avant sa livraison.</p></div>
+      <a href="plans/equipe.html" class="btn btn-2">Découvrir l'équipe</a>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="container">
     <div>
@@ -708,6 +769,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
           <li><a href="#services">Ingénierie industrielle</a></li>
           <li><a href="#services">Activités maritimes</a></li>
           <li><a href="#services">Pipelines &amp; cuves</a></li>
+          <li><a href="plans/plans.html">Plans de maison</a></li>
         </ul>
       </div>
       <div class="f-col">
