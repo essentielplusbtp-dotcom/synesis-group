@@ -286,6 +286,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
 .metiers h3{color:#fff;font-size:22px;font-weight:800;margin-bottom:8px}
 .metiers p{max-width:720px;font-size:15px}
 .metiers .btn{flex:none}
+@media(min-width:861px) and (max-width:1199px){.nav-inner{gap:8px}.nav-menu{gap:0}.nav-menu a{font-size:12.5px;padding:10px 7px;white-space:nowrap}.nav-menu a::after{left:7px;right:7px}.brand-name{font-size:17px}.brand-sub{display:none}}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.plans{grid-template-columns:1fr}.metiers{flex-direction:column;align-items:flex-start;padding:28px 24px}}
 </style>
@@ -714,7 +715,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       <form class="form rv" id="cform" onsubmit="return sendForm(event)">
         <h3>Demande de devis</h3>
         <p class="fh">Les champs marqués d'un astérisque sont obligatoires.</p>
-        <div class="okmsg" id="ok">✓ Merci ! Votre demande a bien été prise en compte. Nous vous répondons sous 48 h.</div>
+        <div class="okmsg" id="ok">WhatsApp s'ouvre avec votre demande : appuyez sur Envoyer. Rien ne s'ouvre ? <a id="okwa" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a>, ou écrivez à contact@synesis-group.ga.</div>
         <div class="row2">
           <div class="fg"><label>Nom complet *</label><input type="text" required placeholder="Votre nom"></div>
           <div class="fg"><label>Société / Organisation</label><input type="text" placeholder="Nom de la structure"></div>
@@ -861,10 +862,15 @@ document.querySelectorAll('.filters button').forEach(b=>{
 /* FORM */
 function sendForm(e){
   e.preventDefault();
+  const lignes=[...e.target.querySelectorAll('.fg')].map(g=>{
+    const v=g.querySelector('input,select,textarea').value.trim();
+    return v&&g.querySelector('label').textContent.replace(' *','')+' : '+v;
+  }).filter(Boolean);
+  const url='https://wa.me/24174845353?text='+encodeURIComponent('Demande de devis\n'+lignes.join('\n'));
+  document.getElementById('okwa').href=url;
   document.getElementById('ok').style.display='block';
-  e.target.reset();
   document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});
-  setTimeout(()=>{document.getElementById('ok').style.display='none'},9000);
+  window.open(url,'_blank','noopener');
   return false;
 }
 </script>
