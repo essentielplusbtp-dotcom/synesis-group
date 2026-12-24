@@ -131,3 +131,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cyan);box-s
 @media(max-width:640px){.lb{flex-wrap:wrap}.lb figure{max-width:100%;order:0}.lb-p,.lb-n{order:1}.proj-grille{grid-template-columns:1fr}}
 
 .boutique .plan .vue{position:relative}.ill{position:absolute;left:10px;top:10px;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(10,42,94,.82);color:#fff;padding:4px 10px;border-radius:999px}
+
+.etude-banniere{position:relative;max-height:460px;overflow:hidden;background:#031A2C}
+.etude-banniere img{display:block;width:100%;height:clamp(220px,34vw,460px);object-fit:cover}
+.etude-banniere div{position:absolute;left:max(16px,calc((100vw - 1240px)/2));bottom:clamp(18px,4vw,48px);right:16px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.etude-banniere span{display:block;font-size:.78rem;font-weight:800;letter-spacing:.28em;color:#FFD84D;margin-bottom:8px}
+.etude-banniere strong{display:block;font-size:clamp(1.5rem,4.6vw,3rem);line-height:1.05;font-weight:800;max-width:760px}
+.etude-banniere:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,26,44,.78) 0%,rgba(3,26,44,0) 62%);pointer-events:none}
+.etude-banniere div{z-index:2}
