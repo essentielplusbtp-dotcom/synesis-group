@@ -209,4 +209,7 @@
   window.addEventListener('pageshow', function (ev) {
     if (ev.persisted) Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) { f.dataset.envoi = ''; });
   });
+  // Étude sur mesure ouverte depuis une fiche plan : on reprend la référence du plan.
+  var refPlan = (new URLSearchParams(location.search).get('plan') || '').replace(/[^A-Z0-9-]/gi, '').slice(0, 20), dem = $('e-demande');
+  if (refPlan && dem && !dem.value) dem.value = 'Je souhaite une version sur mesure du plan ' + refPlan + '.\n';
 })();

@@ -289,6 +289,14 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
 @media(min-width:861px) and (max-width:1199px){.nav-inner{gap:8px}.nav-menu{gap:0}.nav-menu a{font-size:12.5px;padding:10px 7px;white-space:nowrap}.nav-menu a::after{left:7px;right:7px}.brand-name{font-size:17px}.brand-sub{display:none}}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.plans{grid-template-columns:1fr}.metiers{flex-direction:column;align-items:flex-start;padding:28px 24px}}
+
+/* Refonte : barre en verre au défilement, survol des plans, mouvement réduit */
+.navbar.scrolled{background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.plan{transition:box-shadow .35s,transform .35s}.plan img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.plan:hover{transform:translateY(-4px)}.plan:hover img{transform:scale(1.04)}}
+.plan{overflow:hidden}
+.btn{transition:transform .25s,box-shadow .25s,background .25s,color .25s}.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -326,12 +334,12 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
     </a>
     <nav class="nav-menu" id="menu">
       <a href="#accueil">Accueil</a>
-      <a href="#apropos">Qui sommes-nous</a>
-      <a href="#services">Nos services</a>
-      <a href="#plans">Plans de maison</a>
-      <a href="#domaines">Domaines</a>
-      <a href="#methode">Méthode</a>
-      <a href="#contact" class="nav-cta">Demander un devis</a>
+      <a href="plans/equipe.html">Services</a>
+      <a href="plans/projets.html">Projets</a>
+      <a href="plans/plans.html">Boutique de plans</a>
+      <a href="plans/etude.html">Étude sur mesure</a>
+      <a href="plans/contact.html">Contact</a>
+      <a href="plans/plans.html" class="nav-cta">Voir les plans</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -359,8 +367,8 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       <span>🌿 Nettoyage &amp; Espaces verts</span>
     </div>
     <div class="hero-cta">
-      <a href="#services" class="btn btn-1">Découvrir nos services →</a>
-      <a href="#contact" class="btn btn-2">Nous contacter</a>
+      <a href="plans/plans.html" class="btn btn-1">Voir les plans →</a>
+      <a href="plans/etude.html" class="btn btn-2">Étude sur mesure</a>
     </div>
   </div>
   <div class="scroll-hint"><div class="mouse"></div>DÉFILER</div>
@@ -578,9 +586,9 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
         <div><h3>Loango</h3><p>Immeuble locatif, 453 m², 12 chambres</p></div>
       </a>
     </div>
-    <div class="plans-cta rv"><a href="plans/plans.html" class="btn btn-1">Voir la boutique : 15 plans</a><a href="plans/etude.html" class="btn btn-3">Demander une étude sur mesure</a></div>
+    <div class="plans-cta rv"><a href="plans/plans.html" class="btn btn-1">Voir la boutique : 15 plans</a><a href="plans/etude.html" class="btn btn-3">Étude sur mesure</a></div>
     <div class="metiers rv">
-      <div><h3>Une équipe d'ingénierie complète</h3><p>Architecture, implantation, structure, sol, réseaux, économie, image 3D et contrôle : huit métiers sur la même maquette. Un professionnel contrôle et signe chaque dossier avant sa livraison.</p></div>
+      <div><h3>Une équipe d'ingénierie complète</h3><p>Architecture, implantation, structure, sol, réseaux, économie, image 3D et contrôle : huit métiers sur la même maquette. Un dossier part chez le client seulement après contrôle par une personne qualifiée.</p></div>
       <a href="plans/equipe.html" class="btn btn-2">Découvrir l'équipe</a>
     </div>
   </div>
@@ -592,7 +600,20 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       <h3>Un projet, un chantier, un besoin en fournitures ?</h3>
       <p>Nos équipes vous répondent sous 48 heures avec une proposition chiffrée et détaillée.</p>
     </div>
-    <a href="#contact" class="btn btn-2">Demander un devis gratuit</a>
+    <a href="https://wa.me/24174845353" class="btn btn-2">Écrire sur WhatsApp</a>
+  </div>
+</section>
+
+<!-- PROJETS REALISES -->
+<section class="blk" id="projets">
+  <div class="container">
+    <div class="sec-head rv">
+      <div class="sep"></div>
+      <span class="sec-kicker">PROJETS RÉALISÉS</span>
+      <h2>Nos projets réalisés <em>arrivent bientôt</em></h2>
+      <p>Lieu, surface et photos de chaque ouvrage seront présentés sur la page Projets.</p>
+    </div>
+    <div class="plans-cta rv" style="margin-top:0"><a href="plans/projets.html" class="btn btn-3">Voir la page Projets</a></div>
   </div>
 </section>
 
@@ -713,7 +734,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       </div>
 
       <form class="form rv" id="cform" onsubmit="return sendForm(event)">
-        <h3>Demande de devis</h3>
+        <h3>Écrivez-nous</h3>
         <p class="fh">Les champs marqués d'un astérisque sont obligatoires.</p>
         <div class="okmsg" id="ok">WhatsApp s'ouvre avec votre demande : appuyez sur Envoyer. Rien ne s'ouvre ? <a id="okwa" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a>, ou écrivez à contact@synesis-group.ga.</div>
         <div class="row2">
@@ -841,6 +862,7 @@ const cio=new IntersectionObserver((es)=>{
   es.forEach(e=>{
     if(!e.isIntersecting)return;
     const el=e.target,to=+el.dataset.to;let n=0;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to;cio.unobserve(el);return}
     const t=setInterval(()=>{n+=Math.ceil(to/38);if(n>=to){n=to;clearInterval(t)}el.textContent=n},34);
     cio.unobserve(el);
   })
@@ -866,7 +888,7 @@ function sendForm(e){
     const v=g.querySelector('input,select,textarea').value.trim();
     return v&&g.querySelector('label').textContent.replace(' *','')+' : '+v;
   }).filter(Boolean);
-  const url='https://wa.me/24174845353?text='+encodeURIComponent('Demande de devis\n'+lignes.join('\n'));
+  const url='https://wa.me/24174845353?text='+encodeURIComponent('Message depuis le site\n'+lignes.join('\n'));
   document.getElementById('okwa').href=url;
   document.getElementById('ok').style.display='block';
   document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});

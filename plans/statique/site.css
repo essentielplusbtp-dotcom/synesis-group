@@ -87,3 +87,10 @@ input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;accent-color:
 .confirmation .numero{font-size:1.15rem;font-weight:700;color:var(--marine)}
 .code-plan{font-size:.88rem;color:var(--gris);margin:0 0 6px}
 .achat [aria-disabled="true"]{opacity:.6;pointer-events:none}
+
+/* Fiche plan : choix du pays et moyens de paiement */
+.payer select{font:inherit;font-weight:700;padding:8px 10px;border:1px solid var(--trait);border-radius:4px;background:#fff;max-width:100%}
+.payer li{transition:transform .2s}.payer li:hover{transform:translateY(-1px)}
+@keyframes pastille{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.achat-direct{width:100%}
+@media(prefers-reduced-motion:reduce){.payer li{animation:none!important;transition:none}}
