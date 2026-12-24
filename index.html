@@ -297,6 +297,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
 .plan{overflow:hidden}
 .btn{transition:transform .25s,box-shadow .25s,background .25s,color .25s}.btn:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero-slide{transition:none}}
+.plan{position:relative}.plan .ill{position:absolute;left:12px;top:12px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(10,42,94,.82);color:#fff;padding:4px 10px;border-radius:999px;z-index:2}
 </style>
 </head>
 <body>
@@ -334,7 +335,6 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
     </a>
     <nav class="nav-menu" id="menu">
       <a href="#accueil">Accueil</a>
-      <a href="plans/equipe.html">Services</a>
       <a href="plans/projets.html">Projets</a>
       <a href="plans/plans.html">Boutique de plans</a>
       <a href="plans/etude.html">Étude sur mesure</a>
@@ -426,129 +426,7 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="blk bg-grey" id="services">
-  <div class="container">
-    <div class="sec-head rv">
-      <div class="sep"></div>
-      <span class="sec-kicker">NOS SERVICES</span>
-      <h2>Neuf métiers, <em>une seule signature</em></h2>
-      <p>Du gros œuvre à la fourniture de consommables, SYNESIS GROUP couvre l'ensemble des besoins techniques et logistiques de votre organisation.</p>
-    </div>
 
-    <div class="srv-grid">
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">01</span><span class="srv-pill">GÉNIE CIVIL</span>
-          <img src="Images/batiments-travaux-publics.jpg" alt="Bâtiments et travaux publics">
-        </div>
-        <div class="srv-body">
-          <h4>Bâtiments &amp; Travaux Publics</h4>
-          <p>Construction, extension et réhabilitation de bâtiments administratifs, industriels, commerciaux et résidentiels. Gros œuvre, second œuvre et finitions.</p>
-          <div class="srv-list"><span>Gros œuvre</span><span>Réhabilitation</span><span>Second œuvre</span><span>VRD</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">02</span><span class="srv-pill">INFRASTRUCTURES</span>
-          <img src="Images/route-ouvrage-art.jpg" alt="Routes et ouvrages d'art">
-        </div>
-        <div class="srv-body">
-          <h4>Routes &amp; Ouvrages d'Art</h4>
-          <p>Terrassement, chaussées, assainissement routier, ponts, dalots et ouvrages de franchissement. Entretien et réhabilitation du réseau existant.</p>
-          <div class="srv-list"><span>Terrassement</span><span>Chaussées</span><span>Ponts &amp; dalots</span><span>Drainage</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">03</span><span class="srv-pill">ÉTUDES</span>
-          <img src="Images/conception-etudes.jpg" alt="Conception et études techniques">
-        </div>
-        <div class="srv-body">
-          <h4>Conception, Études &amp; Maîtrise d'Œuvre</h4>
-          <p>Études de faisabilité, plans d'exécution, notes de calcul, métrés, dossiers d'appel d'offres et suivi de chantier en maîtrise d'œuvre.</p>
-          <div class="srv-list"><span>Faisabilité</span><span>Plans d'exécution</span><span>Métrés</span><span>Suivi de chantier</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">04</span><span class="srv-pill">INDUSTRIE</span>
-          <img src="Images/ingenierie-industrielle.jpg" alt="Ingénierie industrielle">
-        </div>
-        <div class="srv-body">
-          <h4>Ingénierie Industrielle</h4>
-          <p>Montage et maintenance d'équipements, tuyauterie, charpente métallique, automatisation et optimisation des lignes de production.</p>
-          <div class="srv-list"><span>Montage</span><span>Maintenance</span><span>Tuyauterie</span><span>Automatisation</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">05</span><span class="srv-pill">MARITIME</span>
-          <img src="Images/construction-maritime.jpg" alt="Construction maritime">
-        </div>
-        <div class="srv-body">
-          <h4>Construction Maritime &amp; Portuaire</h4>
-          <p>Quais, appontements, ouvrages de protection et aménagements portuaires. Génie civil en milieu marin et fluvial.</p>
-          <div class="srv-list"><span>Quais</span><span>Appontements</span><span>Génie côtier</span><span>Dragage</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">06</span><span class="srv-pill">MARITIME</span>
-          <img src="Images/travaux-maritime.jpg" alt="Travaux maritimes et sous-marins">
-        </div>
-        <div class="srv-body">
-          <h4>Travaux Maritimes &amp; Sous-Marins</h4>
-          <p>Assistance aux opérations offshore, inspection et travaux subaquatiques, logistique maritime et support aux navires.</p>
-          <div class="srv-list"><span>Plongée technique</span><span>Inspection</span><span>Offshore</span><span>Logistique</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">07</span><span class="srv-pill">ÉNERGIE</span>
-          <img src="Images/pipeline-cuves.jpg" alt="Pipelines et cuves de stockage">
-        </div>
-        <div class="srv-body">
-          <h4>Pipelines, Cuves &amp; Réservoirs</h4>
-          <p>Pose et raccordement de canalisations, fabrication et installation de cuves et réservoirs, essais d'étanchéité et protection anticorrosion.</p>
-          <div class="srv-list"><span>Canalisations</span><span>Réservoirs</span><span>Soudage</span><span>Anticorrosion</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">08</span><span class="srv-pill">SERVICES</span>
-          <img src="Images/services-imprimerie.jpg" alt="Services d'imprimerie">
-        </div>
-        <div class="srv-body">
-          <h4>Imprimerie &amp; Communication Visuelle</h4>
-          <p>Impression offset et numérique, documents administratifs, supports commerciaux, signalétique de chantier et objets publicitaires personnalisés.</p>
-          <div class="srv-list"><span>Offset &amp; numérique</span><span>Signalétique</span><span>Reliure</span><span>Grand format</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-      <article class="srv rv">
-        <div class="srv-img"><span class="srv-num">09</span><span class="srv-pill">SERVICES</span>
-          <img src="Images/fournitures-espaces-verts.jpg" alt="Fournitures, nettoyage et espaces verts">
-        </div>
-        <div class="srv-body">
-          <h4>Fournitures, Nettoyage &amp; Espaces Verts</h4>
-          <p>Fourniture de matériel de bureau, papeterie et consommables informatiques ; nettoyage de bureaux administratifs ; création et entretien d'espaces verts.</p>
-          <div class="srv-list"><span>Matériel de bureau</span><span>Papeterie</span><span>Consommables IT</span><span>Nettoyage</span><span>Espaces verts</span></div>
-          <span class="srv-link">EN SAVOIR PLUS →</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
 
 <!-- BAND -->
 <!-- PLANS DE MAISON -->
@@ -562,27 +440,27 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
     </div>
     <div class="plans">
       <a class="plan rv" href="plans/plan-okoume.html">
-        <img src="plans/statique/modeles/okoume/vue-rue.webp" alt="Villa plain-pied Okoumé, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <img src="plans/statique/projets/youssouf-3.webp" alt="Villa plain-pied Okoumé, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Okoumé</h3><p>Villa plain-pied, 84 m², 2 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-ogooue.html">
-        <img src="plans/statique/modeles/ogooue/vue-rue.webp" alt="Villa à étage Ogooué, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <img src="plans/statique/projets/villa-f5-1.webp" alt="Villa à étage Ogooué, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Ogooué</h3><p>Villa à étage, 174 m², 3 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-ivindo.html">
-        <img src="plans/statique/modeles/ivindo/vue-rue.webp" alt="Villa à étage Ivindo, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <img src="plans/statique/projets/villa-f10-1.webp" alt="Villa à étage Ivindo, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Ivindo</h3><p>Villa à étage, 240 m², 5 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-kevazingo.html">
-        <img src="plans/statique/modeles/kevazingo/vue-rue.webp" alt="Duplex Kevazingo, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <img src="plans/statique/projets/bello-1.webp" alt="Duplex Kevazingo, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Kevazingo</h3><p>Duplex, 132 m², 3 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-mayumba.html">
-        <img src="plans/statique/modeles/mayumba/vue-rue.webp" alt="Maisons jumelées Mayumba, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <img src="plans/statique/projets/wague-1.webp" alt="Maisons jumelées Mayumba, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Mayumba</h3><p>Maisons jumelées, 162 m², 4 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-loango.html">
-        <img src="plans/statique/modeles/loango/vue-rue.webp" alt="Immeuble locatif Loango, vue depuis la rue" width="1600" height="1000" loading="lazy">
+        <img src="plans/statique/projets/gigi-1.webp" alt="Immeuble locatif Loango, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Loango</h3><p>Immeuble locatif, 453 m², 12 chambres</p></div>
       </a>
     </div>
@@ -786,23 +664,10 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       <div class="f-col">
         <h4>Nos pôles</h4>
         <ul>
-          <li><a href="#services">Génie civil &amp; TP</a></li>
-          <li><a href="#services">Routes &amp; ouvrages d'art</a></li>
-          <li><a href="#services">Ingénierie industrielle</a></li>
-          <li><a href="#services">Activités maritimes</a></li>
-          <li><a href="#services">Pipelines &amp; cuves</a></li>
           <li><a href="plans/plans.html">Plans de maison</a></li>
         </ul>
       </div>
       <div class="f-col">
-        <h4>Services généraux</h4>
-        <ul>
-          <li><a href="#services">Fournitures de bureau</a></li>
-          <li><a href="#services">Papeterie</a></li>
-          <li><a href="#services">Consommables informatiques</a></li>
-          <li><a href="#services">Imprimerie</a></li>
-          <li><a href="#services">Nettoyage &amp; espaces verts</a></li>
-        </ul>
       </div>
       <div class="f-col">
         <h4>Contact</h4>
