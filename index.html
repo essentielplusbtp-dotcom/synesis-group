@@ -298,6 +298,27 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
 .btn{transition:transform .25s,box-shadow .25s,background .25s,color .25s}.btn:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero-slide{transition:none}}
 .plan{position:relative}.plan .ill{position:absolute;left:12px;top:12px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(10,42,94,.82);color:#fff;padding:4px 10px;border-radius:999px;z-index:2}
+.p3d{background:radial-gradient(120% 90% at 50% 0%,#0b3a63 0%,#031A2C 62%);color:#fff;padding:clamp(56px,8vw,110px) 0;text-align:center;overflow:hidden}
+.p3d-kicker{display:block;font-size:.78rem;font-weight:800;letter-spacing:.3em;color:var(--cyan);margin-bottom:14px}
+.p3d-titre{font-size:clamp(2.6rem,8vw,6rem);line-height:.98;font-weight:900;color:#fff;margin:0 0 18px;letter-spacing:-.02em}
+.p3d-titre em{font-style:normal;color:#FFD84D}
+.p3d-sous{color:#cfe3f3;max-width:560px;margin:0 auto 28px;font-size:1.05rem}
+.p3d-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.p3d-tabs button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;padding:9px 22px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.p3d-tabs button.on{background:#FFD84D;color:#031A2C;border-color:#FFD84D}
+.p3d-scene{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#f7fafd;box-shadow:0 30px 90px rgba(0,0,0,.55);perspective:1400px}
+.p3d-scene img{position:absolute;inset:0;width:100%;height:100%}
+.p3d-ciel{object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.5s ease .35s,transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.p3d-plan{object-fit:contain;transform-origin:50% 100%;transition:transform 1.7s cubic-bezier(.65,0,.25,1),opacity 1.2s ease .5s}
+.p3d-scene.is3d .p3d-ciel{opacity:1;transform:scale(1)}
+.p3d-scene.is3d .p3d-plan{transform:rotateX(62deg) scale(.88);opacity:0}
+.p3d-scan{position:absolute;top:0;bottom:0;width:26%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,216,77,.55),transparent);pointer-events:none;opacity:0}
+.p3d-scene.is3d .p3d-scan{animation:p3dscan 1.8s ease-in-out}
+@keyframes p3dscan{0%{left:-30%;opacity:1}100%{left:110%;opacity:1}}
+.p3d-etat{position:absolute;left:16px;top:16px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(3,26,44,.82);color:#FFD84D}
+.p3d-note{color:#9fb8cc;font-size:.9rem;max-width:760px;margin:20px auto 26px}
+.p3d .btn-3{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+@media(prefers-reduced-motion:reduce){.p3d-scene *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -440,27 +461,27 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
     </div>
     <div class="plans">
       <a class="plan rv" href="plans/plan-okoume.html">
-        <img src="plans/statique/projets/youssouf-3.webp" alt="Villa plain-pied Okoumé, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
+        <img src="plans/statique/boutique/okoume.webp" alt="Villa plain-pied Okoumé, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Okoumé</h3><p>Villa plain-pied, 84 m², 2 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-ogooue.html">
-        <img src="plans/statique/projets/villa-f5-1.webp" alt="Villa à étage Ogooué, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
+        <img src="plans/statique/boutique/ogooue.webp" alt="Villa à étage Ogooué, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Ogooué</h3><p>Villa à étage, 174 m², 3 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-ivindo.html">
-        <img src="plans/statique/projets/villa-f10-1.webp" alt="Villa à étage Ivindo, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
+        <img src="plans/statique/boutique/ivindo.webp" alt="Villa à étage Ivindo, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Ivindo</h3><p>Villa à étage, 240 m², 5 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-kevazingo.html">
-        <img src="plans/statique/projets/bello-1.webp" alt="Duplex Kevazingo, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
+        <img src="plans/statique/boutique/kevazingo.webp" alt="Duplex Kevazingo, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Kevazingo</h3><p>Duplex, 132 m², 3 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-mayumba.html">
-        <img src="plans/statique/projets/wague-1.webp" alt="Maisons jumelées Mayumba, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
+        <img src="plans/statique/boutique/mayumba.webp" alt="Maisons jumelées Mayumba, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Mayumba</h3><p>Maisons jumelées, 162 m², 4 chambres</p></div>
       </a>
       <a class="plan rv" href="plans/plan-loango.html">
-        <img src="plans/statique/projets/gigi-1.webp" alt="Immeuble locatif Loango, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
+        <img src="plans/statique/boutique/loango.webp" alt="Immeuble locatif Loango, vue depuis la rue" width="1600" height="1000" loading="lazy"><span class="ill">Image d&#39;illustration</span>
         <div><h3>Loango</h3><p>Immeuble locatif, 453 m², 12 chambres</p></div>
       </a>
     </div>
@@ -469,6 +490,28 @@ footer{background:var(--night);color:#a9c3d4;padding:70px 0 0}
       <div><h3>Une équipe d'ingénierie complète</h3><p>Architecture, implantation, structure, sol, réseaux, économie, image 3D et contrôle : huit métiers sur la même maquette. Un dossier part chez le client seulement après contrôle par une personne qualifiée.</p></div>
       <a href="plans/equipe.html" class="btn btn-2">Découvrir l'équipe</a>
     </div>
+  </div>
+</section>
+
+<!-- DU PLAN A LA VUE 3D -->
+<section class="p3d" id="plan3d">
+  <div class="container">
+    <span class="p3d-kicker">SYNESIS GROUP</span>
+    <h2 class="p3d-titre">Du plan<br><em>à la vue 3D</em></h2>
+    <p class="p3d-sous">Chaque plan est dessiné, puis montré tel qu'il sera construit.</p>
+    <div class="p3d-tabs" id="p3dTabs" role="group" aria-label="Choisir un modèle">
+      <button type="button" class="on" data-m="okoume" data-n="Okoumé">Okoumé</button>
+      <button type="button" data-m="ogooue" data-n="Ogooué">Ogooué</button>
+      <button type="button" data-m="ivindo" data-n="Ivindo">Ivindo</button>
+    </div>
+    <div class="p3d-scene" id="p3dScene">
+      <img class="p3d-ciel" id="p3dCiel" src="plans/statique/modeles/okoume/vue-ciel.webp" alt="Vue 3D, modèle Okoumé">
+      <img class="p3d-plan" id="p3dPlan" src="plans/statique/plans3d/okoume.svg" alt="Plan du rez-de-chaussée, modèle Okoumé">
+      <span class="p3d-scan"></span>
+      <span class="p3d-etat" id="p3dEtat">Plan</span>
+    </div>
+    <p class="p3d-note" id="p3dNote">Modèle Okoumé, rez-de-chaussée. Les images 3D reprennent les murs, les baies et les niveaux du plan ; le jardin et les teintes sont une proposition.</p>
+    <div class="plans-cta"><button type="button" class="btn btn-3 p3d-rejouer" id="p3dRejouer">Rejouer</button><a href="plans/plan-okoume.html" id="p3dLien" class="btn btn-1">Voir le plan Okoumé</a></div>
   </div>
 </section>
 
@@ -760,6 +803,21 @@ function sendForm(e){
   window.open(url,'_blank','noopener');
   return false;
 }
+</script>
+<script>
+(function(){var sc=document.getElementById('p3dScene');if(!sc)return;var tabs=document.getElementById('p3dTabs'),et=document.getElementById('p3dEtat'),T=[],on=false;
+function clr(){T.forEach(clearTimeout);T=[]}
+function to3(v){sc.classList.toggle('is3d',v);et.textContent=v?'Vue 3D':'Plan'}
+function boucle(){clr();to3(false);if(matchMedia('(prefers-reduced-motion: reduce)').matches){return}
+ T.push(setTimeout(function(){to3(true)},1800));T.push(setTimeout(boucle,1800+5200))}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!on){on=true;boucle()}}else{on=false;clr()}},{threshold:.35}).observe(sc)}else{to3(true)}
+document.getElementById('p3dRejouer').addEventListener('click',function(){boucle()});
+tabs.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;[].forEach.call(tabs.children,function(y){y.classList.toggle('on',y===x)});
+ var m=x.dataset.m,n=x.dataset.n;document.getElementById('p3dPlan').src='plans/statique/plans3d/'+m+'.svg';document.getElementById('p3dPlan').alt='Plan du rez-de-chaussée, modèle '+n;
+ document.getElementById('p3dCiel').src='plans/statique/modeles/'+m+'/vue-ciel.webp';document.getElementById('p3dCiel').alt='Vue 3D, modèle '+n;
+ document.getElementById('p3dNote').textContent='Modèle '+n+', rez-de-chaussée. Les images 3D reprennent les murs, les baies et les niveaux du plan ; le jardin et les teintes sont une proposition.';
+ var l=document.getElementById('p3dLien');l.href='plans/plan-'+m+'.html';l.textContent='Voir le plan '+n;boucle()});
+})();
 </script>
 </body>
 </html>

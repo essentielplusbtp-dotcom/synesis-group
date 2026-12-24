@@ -129,3 +129,5 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cyan);box-s
 .lb button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.7rem;line-height:1;cursor:pointer}
 .lb button:hover{background:rgba(255,255,255,.25)}.lb-x{position:absolute;top:14px;right:14px}
 @media(max-width:640px){.lb{flex-wrap:wrap}.lb figure{max-width:100%;order:0}.lb-p,.lb-n{order:1}.proj-grille{grid-template-columns:1fr}}
+
+.boutique .plan .vue{position:relative}.ill{position:absolute;left:10px;top:10px;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(10,42,94,.82);color:#fff;padding:4px 10px;border-radius:999px}
