@@ -9,7 +9,7 @@
 
   // À REMPLIR par Docteur après le déploiement de apps-script/Code.gs (URL de l'application Web).
   // Si cette ligne est vidée : aucun envoi au script, la demande part directement sur WhatsApp, « numéro à attribuer ».
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxNOd7bRZNnVwKrrLWZsVvduegVBVfqo_5m-TyIBsUjbKntxtEr44we3ivet6sjgNkq/exec';
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby1SUb61r6QZLch70vsb6h5pMEoV5ITGgmWql-ym5diba-a7oU8ikHDXHSr9HDPXgM/exec';
 
   var WHATSAPP = '24174845353';
   var DELAI_MS = 10000;      // au-delà, on considère que le script n'a pas répondu
