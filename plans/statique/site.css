@@ -77,3 +77,13 @@ input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;accent-color:
 @media(max-width:860px){.fiche,.deux,.etude-appel,.implantation{grid-template-columns:minmax(0,1fr)}.etapes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.pied{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.tete{position:static}.tete nav{gap:4px 18px;width:100%}.hero>img{height:auto;aspect-ratio:5/4;object-position:86% 60%}.terrain{position:static;width:auto;border-radius:0}.etapes{grid-template-columns:minmax(0,1fr)}.achat .duo{align-items:end}}
 @media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+
+/* Formulaires : validation, confirmation, anti-robot */
+.pot{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.erreur{color:var(--brique);font-size:.88rem;font-weight:600;margin:4px 0 0}
+[aria-invalid="true"]{border-color:var(--brique)!important;outline:1px solid var(--brique)}
+.confirmation{border:1px solid var(--cyan);border-left-width:5px;border-radius:4px;background:var(--pale);padding:14px 16px;display:grid;gap:8px}
+.confirmation p{margin:0}
+.confirmation .numero{font-size:1.15rem;font-weight:700;color:var(--marine)}
+.code-plan{font-size:.88rem;color:var(--gris);margin:0 0 6px}
+.achat [aria-disabled="true"]{opacity:.6;pointer-events:none}
