@@ -59,11 +59,43 @@
     else if (max && parseFloat(t.replace(',', '.')) > max) erreur(liste, $(id), nom + ' : la valeur ne peut pas dépasser ' + max + '.');
   }
 
+  // ---------- programme (étude sur mesure) ----------
+  var minuscule = function (t) { return t.charAt(0).toLowerCase() + t.slice(1); };
+  function programme(form) {
+    var parts = [], nb = {};
+    Array.prototype.forEach.call(form.querySelectorAll('.prog-nb input'), function (i) {
+      var n = parseInt(i.value, 10); nb[i.id] = isNaN(n) || n < 0 ? 0 : Math.min(n, 20);
+      if (nb[i.id] > 0 && i.id !== 'p-pgar') parts.push(nb[i.id] + ' ' + (nb[i.id] > 1 ? i.dataset.plu : i.dataset.un));
+    });
+    var garage = false;
+    cochees(form, 'prog').forEach(function (c) {
+      if (c.value === 'Garage') { garage = true; return; }
+      parts.push(minuscule(c.value));
+    });
+    if (nb['p-pgar'] > 0) parts.push('garage (' + nb['p-pgar'] + ' place' + (nb['p-pgar'] > 1 ? 's' : '') + ')');
+    else if (garage) parts.push('garage');
+    return { texte: parts.join(', '), chambres: nb['p-ch'] || 0 };
+  }
+  function majProgramme() {
+    var f = $('etude'), z = $('prog-resume'); if (!f || !z) return;
+    var t = programme(f).texte;
+    z.textContent = t ? 'Votre programme : ' + t + '.' : 'Votre programme apparaîtra ici.';
+  }
+  (function () {
+    var f = $('etude'); if (!f || !$('prog-resume')) return;
+    f.addEventListener('input', function (ev) { if (ev.target.closest && ev.target.closest('#programme')) majProgramme(); });
+    f.addEventListener('change', function (ev) { if (ev.target.closest && ev.target.closest('#programme')) majProgramme(); });
+  })();
+
   // ---------- étude sur mesure ----------
   function etude(form) {
     var e = [];
     verifierNombre(e, 'e-surface', 'Surface');
     verifierNombre(e, 'e-ch', 'Chambres');
+    var civ = form.querySelector('[name=civilite]:checked');
+    if (form.querySelector('[name=civilite]') && !civ) erreur(e, form.querySelector('[name=civilite]'), 'Choisissez M ou Mme.');
+    var prog = $('programme') ? programme(form) : null;
+    document.querySelectorAll('.prog-nb input').forEach(function (i) { if (i.value !== '' && !/^\d{1,2}$/.test(i.value)) erreur(e, i, 'Saisissez un nombre de 0 à 20.'); });
     verifierNombre(e, 'e-larg', 'Largeur');
     verifierNombre(e, 'e-prof', 'Profondeur');
     verifierNombre(e, 'e-nord', 'Direction du nord', 360);
@@ -71,7 +103,8 @@
     if (!val('e-pays')) erreur(e, $('e-pays'), 'Choisissez le pays du terrain.');
     verifierContact(e, 'e-nom', 'e-tel', 'e-email');
     var champs = [
-      ['Type', texteSelect('e-type')], ['Surface (m²)', val('e-surface')], ['Chambres', val('e-ch')],
+      ['Civilité', civ ? civ.value : ''], ['Type', texteSelect('e-type')], ['Surface (m²)', val('e-surface')],
+      ['Chambres', prog ? (prog.chambres ? String(prog.chambres) : '') : val('e-ch')], ['Programme', prog ? prog.texte : ''],
       ['Budget', texteSelect('e-budget')], ['Largeur côté rue (m)', val('e-larg')], ['Profondeur (m)', val('e-prof')],
       ['Pays du terrain', texteSelect('e-pays')], ['Ville ou quartier', val('e-ville')],
       ['Situation du terrain', texteSelect('e-situation')], ['Début des travaux', texteSelect('e-demarrage')],

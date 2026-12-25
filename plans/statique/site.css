@@ -94,3 +94,7 @@ input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;accent-color:
 @keyframes pastille{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .achat-direct{width:100%}
 @media(prefers-reduced-motion:reduce){.payer li{animation:none!important;transition:none}}
+/* Étude : programme et civilité */
+.programme{display:grid;gap:10px;border:1px solid var(--trait);border-radius:4px;padding:14px}.programme h3{margin:10px 0 0;font-size:.95rem}.prog-nb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.prog-nb label{font-size:.9rem}.prog-nb input{width:100%;max-width:90px}.prog-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.prog-resume{margin:6px 0 0;padding:10px 12px;background:#f5f2ea;border-left:3px solid var(--nuit);font-weight:600}.civilite{display:flex;flex-wrap:wrap;gap:6px 22px}.civilite legend{width:100%}
+@media(max-width:640px){.prog-nb,.prog-cases{grid-template-columns:minmax(0,1fr)}}
+.civilite{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px 28px}.civilite label.accord{display:flex;flex-direction:row;align-items:center;gap:10px;width:auto}.civilite input[type=radio]{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none}.civilite span{font-weight:600}
