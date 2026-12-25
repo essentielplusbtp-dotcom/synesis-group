@@ -1,0 +1,107 @@
+/* SYNESIS GROUP : base commune à l'appli et au site public.
+   Source : site-web\commun\base.css. Ne pas modifier les copies : lancer commun\outils\synchroniser.py. */
+@font-face{font-family:Montserrat;src:url(polices/Montserrat-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(polices/Montserrat-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(polices/OpenSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(polices/OpenSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+/* polices de secours aux mêmes dimensions : le texte ne saute pas quand la vraie police arrive */
+@font-face{font-family:"Montserrat secours";src:local("Arial Bold"),local("Arial");size-adjust:112%;ascent-override:86%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:"Open Sans secours";src:local("Arial");size-adjust:105%;ascent-override:101%;descent-override:28%;line-gap-override:0%}
+
+:root{
+  color-scheme:light;
+  /* marque (appli\referentiels\marque\entreprise.json) */
+  --nuit:#08224f;--marine:#0b2e6b;--cyan:#1fa9c6;--cyan-f:#0e7c96;--brique:#9b1c14;--gris:#5b6670;--clair:#f2f5f9;
+  /* prélevées sur le logo */
+  --bleu:#376dab;--acier:#868e93;
+  /* rouge et gris argenté du logo : aplats à arêtes franches, comme les faces des pièces */
+  --rouge:#981810;--rouge-v:#b5281c;--argent:#c6ccd1;--argent-c:#e4e8eb;--argent-f:#a3abb1;
+  --face-argent:linear-gradient(145deg,var(--argent-c) 0 36%,var(--argent) 36% 74%,var(--argent-f) 74%);--face-rouge:linear-gradient(145deg,var(--rouge-v) 0 34%,var(--rouge) 34%);
+  --poutre:linear-gradient(var(--argent-c) 0 34%,var(--argent) 34% 72%,var(--argent-f) 72%);
+  /* dérivées */
+  --blanc:#fff;--encre:#0e1a2e;--abysse:#051731;--acier-c:#cdd4da;--filet:#d8dfe7;--bleute:#e6edf6;--brume:#c3d0e4;--cyan-c:#7fd6e8;
+  --ok:#14683b;--ok-f:#e2f1e8;--hyp:#8a4b00;--hyp-f:#fcefdc;--ver:#c2183c;--ver-f:#fde8ed;
+  /* tailles de texte */
+  --t-xs:.78rem;--t-s:.875rem;--t-m:1rem;--t-l:1.125rem;--t-xl:1.375rem;--t-2xl:clamp(1.5rem,1.15rem + 1.4vw,2.125rem);--t-3xl:clamp(1.9rem,1.3rem + 2.6vw,3.25rem);--t-4xl:clamp(2.35rem,1.2rem + 4.7vw,5rem);
+  /* espacements */
+  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:72px;--e9:112px;
+  /* formes : biseau à 35°, l'angle des arêtes du logo */
+  --r1:2px;--r2:4px;--r3:6px;--bx:20px;--by:14px;
+  --ombre-1:0 1px 2px rgba(8,34,79,.07);--ombre-2:0 10px 28px -14px rgba(8,34,79,.34);
+  /* mouvement */
+  --d1:150ms;--d2:260ms;--d3:560ms;--entree:cubic-bezier(.16,1,.3,1);--sortie:cubic-bezier(.4,0,1,1);
+  --titre:Montserrat,"Montserrat secours",Arial,sans-serif;--texte:"Open Sans","Open Sans secours","Segoe UI",Arial,sans-serif
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--clair);color:var(--encre);font:var(--t-m)/1.6 var(--texte);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:700;color:var(--marine);line-height:1.12;letter-spacing:-.022em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:var(--t-3xl);letter-spacing:-.034em;line-height:1.04}h2{font-size:var(--t-2xl)}h3{font-size:var(--t-l);letter-spacing:-.012em;line-height:1.25}
+p{margin:0 0 var(--e4)}a{color:var(--cyan-f)}img{max-width:100%}
+::selection{background:var(--cyan);color:var(--nuit)}
+:focus-visible{outline:3px solid var(--cyan-f);outline-offset:2px}
+.sur-nuit :focus-visible{outline-color:var(--cyan-c)}
+
+/* ---------- boutons ---------- */
+.bouton,.principal,.secondaire{--c:var(--marine);display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);min-height:44px;padding:9px 18px;border:1px solid var(--acier);border-radius:var(--r2);background:var(--blanc);color:var(--c);font:600 var(--t-s)/1.25 var(--titre);text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color var(--d1),border-color var(--d1),color var(--d1),transform var(--d1) var(--entree)}
+.bouton:hover,.secondaire:hover{background:var(--bleute);border-color:var(--marine)}
+.bouton:active,.principal:active,.secondaire:active{transform:translateY(1px)}
+.principal{background:var(--marine);border-color:var(--marine);color:var(--blanc);border-radius:var(--r1);padding-right:26px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--by)),calc(100% - var(--bx)) 100%,0 100%)}
+.principal:hover{background:var(--bleu);border-color:var(--bleu)}
+.principal:focus-visible{outline:2px solid var(--blanc);outline-offset:-5px}
+.sur-nuit .principal{background:var(--blanc);border-color:var(--blanc);color:var(--nuit)}.sur-nuit .principal:hover{background:var(--cyan-c);border-color:var(--cyan-c)}.sur-nuit .principal:focus-visible{outline-color:var(--marine)}
+.sur-nuit .secondaire,.sur-nuit .bouton:not(.principal){background:transparent;border-color:var(--bleu);color:var(--blanc)}.sur-nuit .secondaire:hover,.sur-nuit .bouton:not(.principal):hover{background:var(--marine);border-color:var(--cyan)}
+.grand{min-height:56px;font-size:var(--t-m);padding:14px 26px}.principal.grand{padding-right:36px}.petit{font-size:var(--t-xs);padding:8px 12px}
+.danger{--c:var(--ver);border-color:currentColor}.danger:hover{background:var(--ver);border-color:var(--ver);color:var(--blanc)}
+button:disabled,.bouton[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+/* chargement : une barre cyan glisse dans le bouton tant que l'action n'est pas finie */
+[aria-busy=true].bouton,[aria-busy=true].principal,[aria-busy=true].secondaire{position:relative;overflow:hidden;opacity:1;cursor:progress}
+[aria-busy=true].bouton::after,[aria-busy=true].principal::after,[aria-busy=true].secondaire::after,.glisse::after{content:"";position:absolute;left:0;bottom:0;width:40%;height:3px;background:var(--cyan);animation:glisse 1.1s linear infinite}
+@keyframes glisse{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+
+/* ---------- champs ---------- */
+label{font-weight:700;font-size:var(--t-s)}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--acier);border-radius:var(--r2);background:var(--blanc);color:var(--encre);font:400 1rem/1.4 var(--texte);transition:border-color var(--d1),box-shadow var(--d1)}
+input:hover,select:hover,textarea:hover{border-color:var(--marine)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cyan-f);box-shadow:0 0 0 3px rgba(31,169,198,.32)}
+input:disabled,select:disabled,textarea:disabled{background:var(--clair);color:var(--gris);cursor:not-allowed}
+input::placeholder,textarea::placeholder{color:#68737d;opacity:1}
+textarea{resize:vertical}
+select{appearance:none;padding-right:38px;background:var(--blanc) url("fleche.svg") right 13px center/12px no-repeat;text-overflow:ellipsis}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;flex:none;padding:0;margin:1px 0 0;accent-color:var(--marine)}
+input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:3px solid var(--cyan-f);outline-offset:2px}
+input[type=file]{padding:6px;font-size:var(--t-s)}input[type=file]::file-selector-button{min-height:32px;margin-right:12px;padding:4px 14px;border:0;border-radius:var(--r1);background:var(--bleute);color:var(--marine);font:600 var(--t-s) var(--titre);cursor:pointer}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:700;font-size:var(--t-s)}
+
+/* ---------- tableaux ---------- */
+table{width:100%;border-collapse:collapse;font-size:var(--t-s);font-variant-numeric:tabular-nums lining-nums}
+th{padding:10px 12px;border-bottom:2px solid var(--marine);color:var(--gris);font:600 var(--t-xs)/1.3 var(--titre);text-align:left;vertical-align:bottom}
+td{padding:11px 12px;border-bottom:1px solid var(--filet);vertical-align:top}
+.n{text-align:right}
+
+/* ---------- pastilles de statut : couleur + icône + mot ---------- */
+.st{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 5px;border-radius:var(--r1);font:600 .74rem/1.6 var(--titre);white-space:nowrap;vertical-align:baseline}
+.st::before{content:"";width:13px;height:13px;flex:none;background:center/contain no-repeat}
+.st-calcule{color:var(--ok);background:var(--ok-f)}.st-hypothese{color:var(--hyp);background:var(--hyp-f)}.st-verifier{color:var(--ver);background:var(--ver-f)}
+
+/* ---------- trame de plan technique, très discrète ---------- */
+.trame{background-image:linear-gradient(var(--trame,rgba(127,214,232,.07)) 1px,transparent 1px),linear-gradient(90deg,var(--trame,rgba(127,214,232,.07)) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+
+/* ---------- signature : le logo s'assemble (commun\assemblage.js) ---------- */
+.assemblage{position:relative;display:block;aspect-ratio:194/256}
+.assemblage img{display:block;width:100%;height:100%}
+.assemblage .calque{position:absolute;inset:0}
+
+/* ---------- entrées ---------- */
+@keyframes monter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tracer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ouvrir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- couleurs du logo : l'argent porte (poutres), le rouge verrouille (pièces et actions fortes) ---------- */
+.fort,.fort.principal{background:var(--rouge)!important;border-color:var(--rouge)!important;color:var(--blanc)!important}
+.fort:hover,.fort.principal:hover{background:var(--rouge-v)!important;border-color:var(--rouge-v)!important}
+/* poutre argentée sous l'en-tête, verrou rouge sous le logo */
+.haut::before,.tete::before{content:"";position:absolute;left:0;right:0;top:100%;height:6px;background:var(--poutre)}
+.haut::after,.tete::after{content:"";position:absolute;left:0;top:100%;width:calc(var(--marge) + 190px);height:6px;background:linear-gradient(var(--rouge-v) 0 34%,var(--rouge) 34%);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}

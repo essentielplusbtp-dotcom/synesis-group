@@ -26,7 +26,7 @@ if ($('t-larg')) {
 const menu = document.querySelector('.menu'); if (menu) { menu.open = false; menu.onclick = e => { if (e.target.closest('a')) menu.open = false } }
 
 // boutique : pilules et parcelle
-if ($('filtres')) {
+if ($('filtres') && $('f-raz')) {
   const q = new URLSearchParams(location.search), F = $('filtres'), groupes = tous('[data-filtre]', F), actif = {};
   const L0 = q.get('l'), P0 = q.get('p') || '';
   if (L0 || memoire.lire('parcelle-active')) { $('f-larg').value = L0 || terrain.L || ''; $('f-prof').value = P0 || terrain.P || '' }
@@ -50,8 +50,10 @@ if ($('filtres')) {
 // fiche : images et maquette
 if ($('rail')) {
   const rail = $('rail'), bs = tous('#vues button'); let i = 0, maq = null;
-  const marquer = k => { i = k; bs.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); const v = $('vues'), b = bs[k]; v.scrollTo({ left: b.offsetLeft - v.offsetLeft - v.clientWidth / 2 + b.clientWidth / 2 }) };
+  const marquer = k => { i = k; const o = document.querySelector('.ouvrir-3d'); if (o) o.hidden = !!bs[k] && 'maquette' in bs[k].dataset; bs.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); const v = $('vues'), b = bs[k]; v.scrollTo({ left: b.offsetLeft - v.offsetLeft - v.clientWidth / 2 + b.clientWidth / 2 }) };
   const aller = k => { if (rail.children[k]) { rail.scrollTo({ left: rail.children[k].offsetLeft - rail.offsetLeft }); marquer(k) } };
+  const o3 = document.querySelector('.ouvrir-3d'), b3 = bs.find(b => 'maquette' in b.dataset);
+  if (o3 && b3) { o3.hidden = false; o3.onclick = async () => { o3.setAttribute('aria-busy', 'true'); await b3.onclick(); o3.removeAttribute('aria-busy') } }
   bs.forEach((b, k) => b.onclick = async () => {
     if (!('maquette' in b.dataset)) return aller(k);
     if (!maq) {
@@ -59,7 +61,7 @@ if ($('rail')) {
       try {
         const sc = $('scene'), m = await import(new URL(sc.dataset.maquette, document.baseURI)), g = await (await fetch(sc.dataset.geometrie)).json();
         const f = document.createElement('figure'); f.style.position = 'relative'; rail.append(f); aller(k); maq = m.montrer(f, g);
-      } catch { mot.textContent = 'Maquette indisponible sur cet appareil'; b.disabled = true; return }
+      } catch { mot.textContent = 'Maquette indisponible sur cet appareil'; b.disabled = true; if (o3) o3.hidden = true; return }
       mot.textContent = 'Tourner la maquette';
     }
     aller(k);
@@ -83,10 +85,10 @@ if ($('implantation')) {
     const W = S.clientWidth || 300, H = S.clientHeight || 290, k = Math.min((W - 24) / L, (H - 66) / P), x0 = (W - L * k) / 2, y0 = 20;
     S.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const el = (n, a, s) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const c in a) e.setAttribute(c, a[c]); if (s) e.textContent = s; S.append(e) };
-    el('rect', { x: x0, y: y0, width: L * k, height: P * k, fill: '#c9dbb7', stroke: '#111b2b', 'stroke-width': 1.5 });
-    if (L > 2 * r && P > 2 * r) el('rect', { x: x0 + r * k, y: y0 + r * k, width: (L - 2 * r) * k, height: (P - 2 * r) * k, fill: 'none', stroke: '#111b2b', 'stroke-dasharray': '5 4' });
+    el('rect', { x: x0, y: y0, width: L * k, height: P * k, fill: '#e6edf6', stroke: '#0b2e6b', 'stroke-width': 1.5 });
+    if (L > 2 * r && P > 2 * r) el('rect', { x: x0 + r * k, y: y0 + r * k, width: (L - 2 * r) * k, height: (P - 2 * r) * k, fill: 'none', stroke: '#0e7c96', 'stroke-dasharray': '5 4' });
     const bx = x0 + (L - w) / 2 * k, by = y0 + Math.max(P - r - h, (P - h) / 2 > r ? (P - h) / 2 : P - r - h) * k;
-    el('rect', { x: bx, y: by, width: w * k, height: h * k, fill: po ? '#0b2e6b' : '#9b1c14', 'fill-opacity': po ? 1 : .8 });
+    el('rect', { x: bx, y: by, width: w * k, height: h * k, fill: po ? '#0b2e6b' : '#c2183c', 'fill-opacity': po ? 1 : .8 });
     el('text', { x: bx + w * k / 2, y: by + h * k / 2 + 5, fill: '#fff', 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, `${fr(w)} × ${fr(h)} m`);
     el('text', { x: W / 2, y: y0 + P * k + 19, 'text-anchor': 'middle', 'font-size': 13, fill: '#111b2b' }, `Rue, côté ${{ S: 'sud', N: 'nord', E: 'est', O: 'ouest' }[rue]}, ${fr(L)} m`);
     if ($('a-larg')) { $('a-larg').value = L; $('a-prof').value = P }
@@ -101,6 +103,7 @@ if ($('achat')) {
   const F = $('achat'), T = $('total'), maj = () => {
     const c = tous('[name=pack]:checked', F), entier = T.dataset.complet !== '' && c.length === tous('[name=pack]', F).length, px = entier ? [T.dataset.complet] : c.map(x => x.dataset.prix);
     T.textContent = !c.length ? 'Choisissez au moins un dossier' : px.every(x => x !== '') ? 'Total : ' + px.reduce((a, b) => a + +b, 0).toLocaleString('fr-FR') + ' ' + T.dataset.devise : 'Prix communiqué avant paiement';
+    tous('.pack', F).forEach(l => { l.querySelector('b').textContent = entier ? 'Compris' : 'Sur demande' });
     if ($('a-wa')) $('a-wa').href = wa([`Bonjour SYNESIS, je veux commander : ${F.dataset.modele}.`, 'Dossiers : ' + (entier ? 'complet' : c.map(x => x.dataset.nom).join(', ') || 'à préciser'), `Terrain : ${v('a-larg')} × ${v('a-prof')} m`, v('a-nom') && 'Nom : ' + v('a-nom'), v('a-tel') && 'Téléphone : ' + v('a-tel'), 'Lieu : ' + [v('a-ville'), v('a-pays')].filter(Boolean).join(', '), v('a-msg')].filter(Boolean).join('\n'));
   };
   F.addEventListener('input', maj); $('implantation')?.addEventListener('input', maj); setTimeout(maj, 60); maj();
@@ -108,7 +111,7 @@ if ($('achat')) {
 }
 if ($('collant')) {
   const vus = new Set(), z = $('collant'), o = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)); z.hidden = vus.size > 0 });
-  o.observe(document.querySelector('.vente')); o.observe($('achat'));
+  o.observe(document.querySelector('.vente .achat-direct')); o.observe($('achat'));
   tous('[data-vers]').forEach(a => a.onclick = e => { e.preventDefault(); $(a.dataset.vers).scrollIntoView({ block: 'start' }); $('a-nom').focus({ preventScroll: true }) });
 }
 if ($('etude')) {
